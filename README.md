@@ -105,7 +105,7 @@ linkbreakers shorten --domain go.acme.com --json < email.html
 - The same address in the same `--campaign` reuses its link. With `--recipient` (an email, a phone number or your own id), each person gets links of their own, and opening one identifies the visitor as that person.
 - `--workflow-from` gives every new link a copy of a link's workflow (forms, pages, conditions) ending on its own address: a link id, or `@file.json` with what `linkbreakers workflow-steps export` printed.
 - `--domain` takes a custom domain's name or id, `--tags` tags the new links, `--json` prints each address with its short link.
-- Up to 50 addresses per call. New links cost what creating a link costs; when credits run out the links that fit are created, and every address left as it was is listed on stderr (or in the JSON) with the reason.
+- Up to 50 distinct addresses per call, 10 with `--workflow-from`; split longer texts. Up to 100,000 characters. New links cost what creating a link costs; when credits run out the links that fit are created, and every address left as it was is listed on stderr (or in the JSON) with the reason.
 - Works with the token `signup` saves. Calls `POST /v1/links/shorten-text`.
 
 ## Docs for LLMs

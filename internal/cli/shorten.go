@@ -46,7 +46,7 @@ func (a *app) newShortenCommand() *cobra.Command {
 			"The same address with the same campaign reuses its link; with --recipient, each person gets links of their own, " +
 			"and opening one identifies the visitor as that person. --workflow-from gives every new link a copy of a link's workflow " +
 			"(forms, pages, conditions) that ends on its own address.\n\n" +
-			"Up to 50 addresses per call. Each new link costs what creating a link costs; when credits run out, the links that fit are created " +
+			"Up to 50 distinct addresses per call, 10 with --workflow-from. Each new link costs what creating a link costs; when credits run out, the links that fit are created " +
 			"and the other addresses stay as they were. Addresses left as they were are listed on stderr, or in the JSON with --json.\n\n" +
 			"API: POST /v1/links/shorten-text",
 		Example: "" +
