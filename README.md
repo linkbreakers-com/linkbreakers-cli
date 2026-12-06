@@ -8,7 +8,7 @@ The binary name is `linkbreakers`. Every API operation is a command, generated f
 linkbreakers signup --email you@example.com          # a workspace and its token, in one step
 linkbreakers links create --destination https://example.com --name "Launch link"
 linkbreakers links list --page-size 20
-linkbreakers analytics-data get-top-links
+linkbreakers analytics get-top-links
 ```
 
 ## Quick start for AI agents
@@ -79,7 +79,7 @@ Optional overrides:
 
 ## Commands
 
-`linkbreakers <service> <operation>`, one per API operation: `linkbreakers links create`, `linkbreakers workflow-steps update`, `linkbreakers analytics-data get-breakdown`, and so on. `--help` on any of them lists the flags, read from the request's fields.
+`linkbreakers <service> <operation>`, one per API operation: `linkbreakers links create`, `linkbreakers workflow-steps update`, `linkbreakers analytics get-breakdown`, and so on. `--help` on any of them lists the flags, read from the request's fields.
 
 - Scalar fields are flags: `--destination`, `--qrcode-enabled=false`, `--page-size 20`.
 - List fields repeat: `--tags spring --tags print`.

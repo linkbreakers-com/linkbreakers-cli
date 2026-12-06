@@ -12,7 +12,7 @@ func (a *app) newSelfUpdateCommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "self-update",
 		Short: "Download and install the latest CLI release",
-		Long:  "Updates the current linkbreakers binary in place when supported by the current platform.",
+		Long:  "Updates the current `linkbreakers` binary in place when supported by the current platform.",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			release, err := update.SelfUpdate(Version)
 			if err != nil {

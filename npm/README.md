@@ -16,7 +16,7 @@ Looking for the TypeScript SDK? That is the [`linkbreakers`](https://www.npmjs.c
 ```bash
 export LINKBREAKERS_TOKEN=...   # workspace API token from the dashboard
 linkbreakers links create --destination https://example.com --wait-for-qrcode
-linkbreakers raw GET "/v1/visitors?pageSize=50"
+linkbreakers visitors list --page-size 50
 ```
 
 Update with `npm install -g linkbreakers-cli@latest`.

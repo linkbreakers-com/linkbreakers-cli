@@ -52,7 +52,7 @@ func (a *app) newRootCommand() *cobra.Command {
 			"  linkbreakers signup --email you@example.com\n" +
 			"  linkbreakers links create --destination https://example.com --name \"My link\"\n" +
 			"  linkbreakers links list --page-size 20\n" +
-			"  linkbreakers analytics-data get-top-links\n",
+			"  linkbreakers analytics get-top-links\n",
 	}
 
 	cmd.PersistentFlags().StringVar(&a.tokenFlag, "token", "", "API token. Overrides config and LINKBREAKERS_TOKEN.")

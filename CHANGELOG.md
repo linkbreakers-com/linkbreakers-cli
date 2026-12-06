@@ -1,6 +1,6 @@
 # Changelog
 
-## Next release after 1.200.0 (2026-11-16): four operations join the section they belong to
+## 1.200.1 and 1.200.2 (2026-11-16): four operations join the section they belong to
 
 Breaking for code calling the four operations below. Versions follow the
 API's version.
