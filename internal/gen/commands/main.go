@@ -40,14 +40,21 @@ type schema struct {
 }
 
 type operationDoc struct {
-	OperationID string       `json:"operationId"`
-	Summary     string       `json:"summary"`
-	Description string       `json:"description"`
-	Parameters  []parameter  `json:"parameters"`
-	Security    []any        `json:"security"`
-	RequestBody *requestBody `json:"requestBody"`
-	Deprecated  bool         `json:"deprecated"`
-	Tags        []string     `json:"tags"`
+	OperationID string              `json:"operationId"`
+	Summary     string              `json:"summary"`
+	Description string              `json:"description"`
+	Parameters  []parameter         `json:"parameters"`
+	Security    []any               `json:"security"`
+	RequestBody *requestBody        `json:"requestBody"`
+	Deprecated  bool                `json:"deprecated"`
+	Tags        []string            `json:"tags"`
+	Responses   map[string]response `json:"responses"`
+}
+
+type response struct {
+	Content map[string]struct {
+		Schema schema `json:"schema"`
+	} `json:"content"`
 }
 
 type parameter struct {
@@ -76,6 +83,9 @@ type operation struct {
 	Params, Body                                                  []field
 	HasBody, BodyRequired, BodyJSONOnly, Auth                     bool
 	Deprecated                                                    bool
+	// JSONOrCSV: the API answers {"json": ...} or {"csv": ...}, and the
+	// command prints what is inside.
+	JSONOrCSV bool
 }
 
 // Flags every command already has; a field with one of these names is
@@ -131,6 +141,9 @@ func main() {
 	for _, o := range ops {
 		fmt.Fprintf(&buf, "{Group: %q, GroupSummary: %q, Name: %q, Summary: %q, Description: %q, Method: %q, Path: %q, HasBody: %t, BodyRequired: %t, BodyJSONOnly: %t, Auth: %t, Deprecated: %t,\n",
 			o.Group, o.GroupSummary, o.Name, o.Summary, o.Description, o.Method, o.Path, o.HasBody, o.BodyRequired, o.BodyJSONOnly, o.Auth, o.Deprecated)
+		if o.JSONOrCSV {
+			buf.WriteString("JSONOrCSV: true,\n")
+		}
 		writeFields(&buf, "Params", o.Params)
 		writeFields(&buf, "Body", o.Body)
 		buf.WriteString("},\n")
@@ -177,6 +190,7 @@ func build(doc document, path, method string, op operationDoc) (operation, error
 		Path:         path,
 		Auth:         len(op.Security) > 0,
 		Deprecated:   op.Deprecated,
+		JSONOrCSV:    jsonOrCSV(doc, op.Responses),
 	}
 	if o.Summary == "" {
 		o.Summary = firstLine(op.Description)
@@ -231,6 +245,19 @@ func build(doc document, path, method string, op operationDoc) (operation, error
 		}
 	}
 	return o, nil
+}
+
+// jsonOrCSV is an answer that is either a JSON page or a CSV export:
+// {"json": ...} or {"csv": ...}.
+func jsonOrCSV(doc document, responses map[string]response) bool {
+	content, ok := responses["200"].Content["application/json"]
+	if !ok {
+		return false
+	}
+	props := resolve(doc, content.Schema).Properties
+	_, hasJSON := props["json"]
+	_, hasCSV := props["csv"]
+	return len(props) == 2 && hasJSON && hasCSV
 }
 
 // groupSummary is the first sentence of the operation's tag description.

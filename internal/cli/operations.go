@@ -21,6 +21,9 @@ type operation struct {
 	Params, Body                                                  []field
 	HasBody, BodyRequired, BodyJSONOnly, Auth                     bool
 	Deprecated                                                    bool
+	// JSONOrCSV: the API answers {"json": ...} or {"csv": ...}, and the
+	// command prints what is inside.
+	JSONOrCSV bool
 }
 
 // field is a path, query or header parameter, or a top-level property of the
@@ -126,9 +129,34 @@ func (a *app) newOperationCommand(op operation) *cobra.Command {
 		if err != nil {
 			return apiError(status, response, err)
 		}
+		if op.JSONOrCSV {
+			return printJSONOrCSV(response)
+		}
 		return output.PrintBody(response)
 	}
 	return cmd
+}
+
+// printJSONOrCSV prints the JSON page, or the CSV export as plain CSV,
+// without the {"json": ...} or {"csv": ...} around it.
+func printJSONOrCSV(response []byte) error {
+	var answer struct {
+		JSON json.RawMessage `json:"json"`
+		CSV  *struct {
+			CSVData string `json:"csvData"`
+		} `json:"csv"`
+	}
+	if json.Unmarshal(response, &answer) != nil {
+		return output.PrintBody(response)
+	}
+	switch {
+	case answer.CSV != nil:
+		_, err := fmt.Fprint(os.Stdout, answer.CSV.CSVData)
+		return err
+	case len(answer.JSON) > 0:
+		return output.PrintBody(answer.JSON)
+	}
+	return output.PrintBody(response)
 }
 
 func deprecation(op operation) string {

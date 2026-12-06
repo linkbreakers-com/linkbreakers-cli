@@ -73,3 +73,36 @@ func TestBuildReadsParametersAndBody(t *testing.T) {
 		t.Errorf("data flag = %q, want body-data", kinds["data"].Flag)
 	}
 }
+
+func TestBuildMarksJSONOrCSVResponses(t *testing.T) {
+	var doc document
+	if err := json.Unmarshal([]byte(`{
+	  "components": {"schemas": {
+	    "ListEventsResponse": {"type": "object", "properties": {
+	      "json": {"$ref": "#/components/schemas/ListEventsJsonResponse"},
+	      "csv": {"$ref": "#/components/schemas/ListEventsCsvResponse"}
+	    }},
+	    "ListLinksResponse": {"type": "object", "properties": {"links": {"type": "array"}}}
+	  }}
+	}`), &doc); err != nil {
+		t.Fatal(err)
+	}
+	responses := func(schema string) map[string]response {
+		var r map[string]response
+		if err := json.Unmarshal([]byte(`{"200": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/`+schema+`"}}}}}`), &r); err != nil {
+			t.Fatal(err)
+		}
+		return r
+	}
+	events, err := build(doc, "/v1/events", "GET", operationDoc{OperationID: "EventsService_List", Responses: responses("ListEventsResponse")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	links, err := build(doc, "/v1/links", "GET", operationDoc{OperationID: "LinksService_List", Responses: responses("ListLinksResponse")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !events.JSONOrCSV || links.JSONOrCSV {
+		t.Fatalf("events JSONOrCSV = %v, links JSONOrCSV = %v", events.JSONOrCSV, links.JSONOrCSV)
+	}
+}

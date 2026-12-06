@@ -86,7 +86,7 @@ Optional overrides:
 - Structured fields take JSON: `--metadata '{"campaign":"spring"}'`.
 - `--data` takes the whole body as JSON, `@file.json`, or `-` for stdin; flags set fields on top of it.
 
-Output is JSON. An API error prints its code and message, which say what to do next.
+Output is JSON. An API error prints its code and message, which say what to do next. The lists that can also export CSV (`events list`, `visitors list`, `visitors search`) print the JSON page, or with `--response-format RESPONSE_FORMAT_CSV` the CSV itself.
 
 Written by hand, because they are not API operations: `signup`, `claim`, `auth set-token|status|clear`, `completion`, `self-update`, `version`.
 

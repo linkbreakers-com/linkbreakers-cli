@@ -488,6 +488,7 @@ var generatedOperations = []operation{
 		},
 	},
 	{Group: "events", GroupSummary: "Every scan and visit as a raw event, and the workflow steps each visitor went through", Name: "list", Summary: "List events", Description: "Retrieves the workspace's event timeline, returning paginated JSON by default or CSV payloads for reporting exports. For workspaces on the free plan, events older than 2 weeks are restricted, and for light plan workspaces, events older than 3 months are restricted.\n\nRequires the `analytics:read` scope.", Method: "GET", Path: "/v1/events", HasBody: false, BodyRequired: false, BodyJSONOnly: false, Auth: true, Deprecated: false,
+		JSONOrCSV: true,
 		Params: []field{
 			{Name: "linkId", Flag: "link-id", In: "query", Kind: "string", Description: "Filter events to a specific link (optional, UUID)", Required: false},
 			{Name: "startDate", Flag: "start-date", In: "query", Kind: "string", Description: "Inclusive start timestamp for the query window (workspace timezone aware). Note: For free plan workspaces, this will be automatically adjusted to not go back more than 2 weeks. For light plan workspaces, this will be automatically adjusted to not go back more than 3 months.", Required: false},
@@ -1353,6 +1354,7 @@ var generatedOperations = []operation{
 		},
 	},
 	{Group: "visitors", GroupSummary: "The people who scan your QR codes or open your links: identify them with your own data ($email, $phone, any key), read, search, update and delete them", Name: "list", Summary: "List visitors", Description: "Returns a paginated collection of visitors with optional filters, includes, and CSV export. To filter on visitor attributes, use POST /v1/visitors/search, which takes the same parameters as a JSON body.\n\nRequires the `visitors:read` scope.", Method: "GET", Path: "/v1/visitors", HasBody: false, BodyRequired: false, BodyJSONOnly: false, Auth: true, Deprecated: false,
+		JSONOrCSV: true,
 		Params: []field{
 			{Name: "pageSize", Flag: "page-size", In: "query", Kind: "integer", Description: "Maximum number of visitors to return (default 50, max 200)", Required: false},
 			{Name: "pageToken", Flag: "page-token", In: "query", Kind: "string", Description: "Cursor token to retrieve the next page of results", Required: false},
@@ -1380,6 +1382,7 @@ var generatedOperations = []operation{
 		},
 	},
 	{Group: "visitors", GroupSummary: "The people who scan your QR codes or open your links: identify them with your own data ($email, $phone, any key), read, search, update and delete them", Name: "search", Summary: "Search visitors", Description: "Same as List visitors, with the parameters sent as a JSON body so they can include attributeFilters. Every filter must match, for example budget at least 800000 and timeline equal to under_6_months.\n\nRequires the `visitors:read` scope.", Method: "POST", Path: "/v1/visitors/search", HasBody: true, BodyRequired: true, BodyJSONOnly: false, Auth: true, Deprecated: false,
+		JSONOrCSV: true,
 		Params: []field{
 			{Name: "Idempotency-Key", Flag: "idempotency-key", In: "header", Kind: "string", Description: "A unique value per request, such as a UUID, that makes retrying it safe: a retry with the same key and body returns the first response instead of acting twice.", Required: false},
 		},
