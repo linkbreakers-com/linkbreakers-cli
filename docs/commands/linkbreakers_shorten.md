@@ -12,7 +12,7 @@ Replaces every http(s) address in a message (plain text, Markdown or HTML) with 
 
 The text is the argument, or what is piped to stdin (`-` waits for stdin however long it takes). Punctuation after an address stays outside it, and the workspace's own short links are left as they are. The same address with the same campaign reuses its link; with --recipient, each person gets links of their own, and opening one identifies the visitor as that person. --workflow-from gives every new link a copy of a link's workflow (forms, pages, conditions) that ends on its own address.
 
-Up to 50 addresses per call. Each new link costs what creating a link costs; when credits run out, the links that fit are created and the other addresses stay as they were. Addresses left as they were are listed on stderr, or in the JSON with --json.
+Up to 50 distinct addresses per call, 10 with --workflow-from. Each new link costs what creating a link costs; when credits run out, the links that fit are created and the other addresses stay as they were. Addresses left as they were are listed on stderr, or in the JSON with --json.
 
 API: POST /v1/links/shorten-text
 
