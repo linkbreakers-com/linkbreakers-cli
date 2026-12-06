@@ -18,6 +18,7 @@ No account yet? `linkbreakers signup --email <email>` creates a workspace and sa
   linkbreakers signup --email you@example.com
   linkbreakers links create --destination https://example.com --name "My link"
   linkbreakers links list --page-size 20
+  echo "Book here: https://example.com/booking" | linkbreakers shorten
   linkbreakers analytics get-top-links
 
 ```
@@ -57,6 +58,7 @@ No account yet? `linkbreakers signup --email <email>` creates a workspace and sa
 * [linkbreakers qrcode-templates](linkbreakers_qrcode-templates.md)	 - Reusable QR code designs: save one, publish it, import a public one, and apply it to links
 * [linkbreakers retargeting-pixels](linkbreakers_retargeting-pixels.md)	 - Fire your ad platforms' pixels (Meta, Google, TikTok, LinkedIn, Google Tag Manager) when someone opens one of your links or scans one of your QR codes, to retarget them later
 * [linkbreakers self-update](linkbreakers_self-update.md)	 - Download and install the latest CLI release
+* [linkbreakers shorten](linkbreakers_shorten.md)	 - Shorten every link in a message, in one call
 * [linkbreakers signup](linkbreakers_signup.md)	 - Create a Linkbreakers workspace and save its API token, in one step
 * [linkbreakers slack-integrations](linkbreakers_slack-integrations.md)	 - Post scans, visits and form submissions on your links to a Slack channel as they happen
 * [linkbreakers tags](linkbreakers_tags.md)	 - The labels you put on links to group and filter them: list them, or delete tags from every link that carries them

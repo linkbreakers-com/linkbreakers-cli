@@ -76,6 +76,7 @@ const llmsTxt = "" +
 	"  The person receives a link and a 6-digit code to claim it, by email only, so claiming also verifies their address; unclaimed, it is deleted after 24 hours.\n" +
 	"- Then: `npx -y linkbreakers-cli links create --destination https://example.com --name \"My link\"`\n" +
 	"  (`linkbreakers ...` once installed with `npm install -g linkbreakers-cli`)\n" +
+	"- Shorten every link in a message: `echo \"Book: https://example.com/booking\" | npx -y linkbreakers-cli shorten` (`--recipient`, `--workflow-from`, `--domain`, `--campaign`, `--json`)\n" +
 	"- Analytics: `npx -y linkbreakers-cli analytics --help` (scan and visit numbers), `npx -y linkbreakers-cli events list` (every scan and visit)\n\n" +
 	"Already have an account:\n" +
 	"- Create a token at https://app.linkbreakers.com/workspace/dashboard/api-tokens\n" +

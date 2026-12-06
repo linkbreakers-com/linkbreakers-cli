@@ -9,6 +9,7 @@ linkbreakers signup --email you@example.com          # a workspace and its token
 linkbreakers links create --destination https://example.com --name "Launch link"
 linkbreakers links list --page-size 20
 linkbreakers analytics get-top-links
+echo "Book here: https://example.com/booking" | linkbreakers shorten   # every link in a message, shortened
 ```
 
 ## Quick start for AI agents
@@ -88,7 +89,24 @@ Optional overrides:
 
 Output is JSON. An API error prints its code and message, which say what to do next. The lists that can also export CSV (`events list`, `visitors list`, `visitors search`) print the JSON page, or with `--response-format RESPONSE_FORMAT_CSV` the CSV itself.
 
-Written by hand, because they are not API operations: `signup`, `claim`, `auth set-token|status|clear`, `completion`, `self-update`, `version`.
+Written by hand, because they are not API operations: `signup`, `claim`, `auth set-token|status|clear`, `completion`, `self-update`, `version`. `shorten` is written by hand too, to read stdin and print plain text.
+
+### Shorten every link in a message
+
+`linkbreakers shorten` replaces every http(s) address in a message (plain text, Markdown or HTML) with a short link, in one call, and prints the message back. The text is the argument or what is piped to stdin.
+
+```bash
+echo "Hi Jane, book here: https://example.com/booking." | linkbreakers shorten
+linkbreakers shorten --recipient jane@example.com --workflow-from <link id> --campaign winter-sms < message.txt
+linkbreakers shorten --domain go.acme.com --json < email.html
+```
+
+- Punctuation after an address stays outside it, and the workspace's own short links (its default and custom domains) are left as they are.
+- The same address in the same `--campaign` reuses its link. With `--recipient` (an email, a phone number or your own id), each person gets links of their own, and opening one identifies the visitor as that person.
+- `--workflow-from` gives every new link a copy of a link's workflow (forms, pages, conditions) ending on its own address: a link id, or `@file.json` with what `linkbreakers workflow-steps export` printed.
+- `--domain` takes a custom domain's name or id, `--tags` tags the new links, `--json` prints each address with its short link.
+- Up to 50 addresses per call. New links cost what creating a link costs; when credits run out the links that fit are created, and every address left as it was is listed on stderr (or in the JSON) with the reason.
+- Works with the token `signup` saves. Calls `POST /v1/links/shorten-text`.
 
 ## Docs for LLMs
 
