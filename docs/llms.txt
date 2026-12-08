@@ -8,6 +8,10 @@ Start in one command, no account needed:
   The person receives a link and a 6-digit code to claim it, by email only, so claiming also verifies their address; unclaimed, it is deleted after 24 hours.
 - Then: `npx -y linkbreakers-cli links create --destination https://example.com --name "My link"`
   (`linkbreakers ...` once installed with `npm install -g linkbreakers-cli`)
+- Its QR code image: `npx -y linkbreakers-cli links render-qrcode-images --id <link id> --items '[{}]' --format QRCODE_RENDER_FORMAT_PNG`
+  returns a signed `imageUrl` to download (it expires)
+- The free plan includes 5 links a month. A QR scan adds `lbsrc=qrcode` to the destination and a direct click does not,
+  so your own analytics can tell scans from clicks.
 - Analytics: `npx -y linkbreakers-cli analytics --help` (scan and visit numbers), `npx -y linkbreakers-cli events list` (every scan and visit)
 
 Already have an account:

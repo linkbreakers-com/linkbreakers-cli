@@ -13,12 +13,18 @@ linkbreakers analytics get-top-links
 
 ## Quick start for AI agents
 
-No account and nothing to install:
+No account and nothing to install, three steps:
 
 ```bash
+# 1. A workspace and its API token
 npx -y linkbreakers-cli signup --email you@example.com
+# 2. A short link with a QR code (prints its id and shortlink)
 npx -y linkbreakers-cli links create --destination https://example.com --name "My first link"
+# 3. The QR code image: returns a signed imageUrl to download (it expires)
+npx -y linkbreakers-cli links render-qrcode-images --id <link id> --items '[{}]' --format QRCODE_RENDER_FORMAT_PNG
 ```
+
+The free plan includes 5 links a month. A QR scan adds `lbsrc=qrcode` to the destination and a direct click does not, so your own analytics can tell scans from clicks. Scan and visit numbers: `linkbreakers analytics get-events-metric --link-id <link id>` (a new scan takes about a minute to show).
 
 `signup` creates a free workspace, saves its API token, and emails the person a link and a 6-digit code to claim it. They go only to that inbox, never back to the agent, so claiming also verifies the address. Until it is claimed, the token can create and manage links, QR codes, workflows and page themes and read analytics; an unclaimed workspace is deleted with everything in it 24 hours after signup. Every command run in the meantime reminds you on stderr, and once the person claims it the saved token is upgraded automatically. `linkbreakers claim --wait` waits for the claim.
 
