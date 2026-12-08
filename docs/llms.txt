@@ -12,6 +12,7 @@ Start in one command, no account needed:
   returns a signed `imageUrl` to download (it expires)
 - The free plan includes 5 links a month. A QR scan adds `lbsrc=qrcode` to the destination and a direct click does not,
   so your own analytics can tell scans from clicks.
+- Shorten every link in a message: `echo "Book: https://example.com/booking" | npx -y linkbreakers-cli shorten` (`--recipient`, `--workflow-from`, `--domain`, `--campaign`, `--json`)
 - Analytics: `npx -y linkbreakers-cli analytics --help` (scan and visit numbers), `npx -y linkbreakers-cli events list` (every scan and visit)
 
 Already have an account:

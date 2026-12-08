@@ -80,6 +80,7 @@ const llmsTxt = "" +
 	"  returns a signed `imageUrl` to download (it expires)\n" +
 	"- The free plan includes 5 links a month. A QR scan adds `lbsrc=qrcode` to the destination and a direct click does not,\n" +
 	"  so your own analytics can tell scans from clicks.\n" +
+	"- Shorten every link in a message: `echo \"Book: https://example.com/booking\" | npx -y linkbreakers-cli shorten` (`--recipient`, `--workflow-from`, `--domain`, `--campaign`, `--json`)\n" +
 	"- Analytics: `npx -y linkbreakers-cli analytics --help` (scan and visit numbers), `npx -y linkbreakers-cli events list` (every scan and visit)\n\n" +
 	"Already have an account:\n" +
 	"- Create a token at https://app.linkbreakers.com/workspace/dashboard/api-tokens\n" +

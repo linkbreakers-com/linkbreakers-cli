@@ -52,6 +52,7 @@ func (a *app) newRootCommand() *cobra.Command {
 			"  linkbreakers signup --email you@example.com\n" +
 			"  linkbreakers links create --destination https://example.com --name \"My link\"\n" +
 			"  linkbreakers links list --page-size 20\n" +
+			"  echo \"Book here: https://example.com/booking\" | linkbreakers shorten\n" +
 			"  linkbreakers analytics get-top-links\n",
 	}
 
@@ -65,6 +66,7 @@ func (a *app) newRootCommand() *cobra.Command {
 		a.newCompletionCommand(cmd),
 		a.newDocsCommand(cmd),
 		a.newSelfUpdateCommand(),
+		a.newShortenCommand(),
 		a.newSignupCommand(),
 		a.newVersionCommand(),
 	)
