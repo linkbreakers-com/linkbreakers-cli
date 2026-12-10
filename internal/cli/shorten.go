@@ -119,7 +119,7 @@ func (a *app) newShortenCommand() *cobra.Command {
 		},
 	}
 	cmd.Flags().StringVar(&recipient, "recipient", "", "Who the message is for: an email, a phone number or your own id. They get links of their own, and opening one identifies the visitor as them.")
-	cmd.Flags().StringVar(&workflowFrom, "workflow-from", "", "Give every new link a copy of this workflow: a link id, or @file.json holding what `linkbreakers workflow-steps export` printed.")
+	cmd.Flags().StringVar(&workflowFrom, "workflow-from", "", "Give every new link a copy of this workflow: a link id, or @file.json holding what linkbreakers workflow-steps export printed.")
 	cmd.Flags().StringVar(&domain, "domain", "", "Custom domain for the short links: its name (go.acme.com) or id. The workspace's default domain otherwise.")
 	cmd.Flags().StringVar(&campaign, "campaign", "", "Campaign name, saved on the links and added as a tag. The same address in the same campaign reuses its link.")
 	cmd.Flags().StringArrayVar(&tags, "tags", nil, "Tag the new links. Repeat for several.")

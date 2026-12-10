@@ -177,6 +177,8 @@ func addFieldFlag(cmd *cobra.Command, f field) {
 	if f.Required && !strings.Contains(strings.ToLower(usage), "required") {
 		usage = strings.TrimSpace(usage + " Required.")
 	}
+	// pflag would show the first `quoted` words as the flag's type.
+	usage = strings.ReplaceAll(usage, "`", "")
 	flags := cmd.Flags()
 	switch f.Kind {
 	case "boolean":
