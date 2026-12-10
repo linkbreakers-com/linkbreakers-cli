@@ -10,7 +10,7 @@ Shorten every link in a text
 
 Finds every address starting with `http://` or `https://` in `text`, in plain text, Markdown links (`[label](https://...)`) and HTML `href` attributes, and replaces each with a short link of the workspace. The punctuation around an address stays where it was: the full stop after `https://example.com.` is kept after the short link. Addresses that already are the workspace's short links (its short domain and its custom domains) are left as they are. No QR code is drawn for these links.
 
-The same address appears once in `links`, in the order it first appears, and every occurrence of it is replaced by the same short link. Without `recipient`, an address already shortened by this call with the same campaign, domain and workflow reuses its link instead of creating another one; with `recipient`, each recipient gets their own link, reused the same way. A link made for a recipient identifies its visitor as that person on every click (an email or a phone number becomes the visitor's identity, any other value is saved as the visitor's `recipient` attribute), so analytics show who clicked.
+The same address appears once in `links`, in the order it first appears, and every occurrence of it is replaced by the same short link. Without `recipient`, an address already shortened by this call with the same campaign, domain and workflow reuses its link instead of creating another one; with `recipient`, each recipient gets their own link, reused the same way. A link made for a recipient identifies its visitor as that person on every click (the value is always saved as the visitor's `recipient` attribute, and an email or a phone number also becomes the visitor's email or phone), so analytics show who clicked.
 
 To put a workflow in front of the address (a form, a page, a chat bot), pass `workflowFromLinkId`, a link whose workflow each new link copies, or `workflow`, a document made by `POST /v1/links/{linkId}/workflow-steps/export`. Every redirect step of the copy sends the visitor to the address from the text. Without either, each link redirects straight to its address.
 
@@ -27,16 +27,16 @@ linkbreakers links shorten-text [flags]
 ### Options
 
 ```
-      --campaign string                                          The campaign the message belongs to. It is added to every new link as a tag and saved in its metadata, and an address shortened again in the same campaign reuses its link.
-      --custom-domain-id string                                  The custom domain of the workspace the short links use (UUID). Empty uses the workspace's default short domain.
-      --data string                                              Request body as JSON. Use @file.json to read a file or - for stdin. Flags set fields on top of it.
-  -h, --help                                                     help for shorten-text
-      --idempotency-key string                                   A unique value per request, such as a UUID, that makes retrying it safe: a retry with the same key and body returns the first response instead of acting twice.
-      --recipient recipient                                      The person the message goes to: an email address, a phone number with its country code (+14155550123), or your own id for that person, up to 200 characters. Each address gets a link of its own for this person, and a click on it identifies the visitor as them: an email or a phone number becomes the visitor's identity, any other value is saved as the visitor's recipient attribute. Empty makes links shared by everyone.
-      --tags stringArray                                         Tags given to every new link. A tag that does not exist is created. Repeat the flag for several values.
-      --text http://                                             The message, as you are about to send it: plain text, Markdown or HTML, up to 100,000 characters. Addresses must start with http:// or `https://`. Required.
-      --workflow POST /v1/links/{linkId}/workflow-steps/export   The workflow each new link gets, as the document POST /v1/links/{linkId}/workflow-steps/export returns. It must name the step the visit leads to in `entry`. Every redirect step sends the visitor to the address from the text. Cannot be combined with `workflowFromLinkId`. JSON value.
-      --workflow-from-link-id workflow                           A link of the workspace (UUID) whose workflow each new link copies: its steps, their settings and the connections between them, with every redirect sent to the address from the text. Cannot be combined with workflow.
+      --campaign string                The campaign the message belongs to. It is added to every new link as a tag and saved in its metadata, and an address shortened again in the same campaign reuses its link.
+      --custom-domain-id string        The custom domain of the workspace the short links use (UUID). Empty uses the workspace's default short domain.
+      --data string                    Request body as JSON. Use @file.json to read a file or - for stdin. Flags set fields on top of it.
+  -h, --help                           help for shorten-text
+      --idempotency-key string         A unique value per request, such as a UUID, that makes retrying it safe: a retry with the same key and body returns the first response instead of acting twice.
+      --recipient string               The person the message goes to: an email address, a phone number with its country code (+14155550123), or your own id for that person, up to 200 characters. Each address gets a link of its own for this person, and a click on it identifies the visitor as them: the value is always saved as the visitor's recipient attribute, and an email or a phone number also becomes the visitor's email or phone. Empty makes links shared by everyone.
+      --tags stringArray               Tags given to every new link. A tag that does not exist is created. Repeat the flag for several values.
+      --text string                    The message, as you are about to send it: plain text, Markdown or HTML, up to 100,000 characters. Addresses must start with http:// or https://. Required.
+      --workflow string                The workflow each new link gets, as the document POST /v1/links/{linkId}/workflow-steps/export returns. It must name the step the visit leads to in entry. Every redirect step sends the visitor to the address from the text. Cannot be combined with workflowFromLinkId. JSON value.
+      --workflow-from-link-id string   A link of the workspace (UUID) whose workflow each new link copies: its steps, their settings and the connections between them, with every redirect sent to the address from the text. Cannot be combined with workflow.
 ```
 
 ### Options inherited from parent commands
@@ -51,4 +51,4 @@ linkbreakers links shorten-text [flags]
 
 * [linkbreakers links](linkbreakers_links.md)	 - Short links and their QR codes: create them (one at a time, in bulk or in the background), read, update and delete them, and render their QR code images
 
-###### Auto generated by spf13/cobra on 8-Dec-2026
+###### Auto generated by spf13/cobra on 10-Dec-2026
